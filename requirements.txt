@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+redis
+httpx
+prometheus-client
+streamlit
+pytest
+pytest-asyncio
