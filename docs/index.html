@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI LLM Gateway Simulator with Fallback Routing</title>
+  <meta name="description" content="Explore a Python FastAPI LLM gateway simulator with mock multi-provider fallback routing, Redis token-bucket rate limits, per-team budgets, and a Streamlit control room.">
+  <link rel="canonical" href="https://bradwin5070.github.io/llm-gateway-with-fallback-routing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FastAPI LLM Gateway Simulator with Fallback Routing">
+  <meta property="og:description" content="A hands-on demo of LLM gateway fallback routing, Redis rate limiting, team budgets, and live operations—without external model API keys.">
+  <meta property="og:url" content="https://bradwin5070.github.io/llm-gateway-with-fallback-routing/">
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+    body { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; line-height: 1.65; }
+    header, section { background: white; border: 1px solid #dfe5ef; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
+    h1 { line-height: 1.2; }
+    code { background: #eef2f8; padding: .15rem .35rem; border-radius: 4px; }
+    pre { overflow-x: auto; background: #172033; color: white; padding: 1rem; border-radius: 8px; }
+    a { color: #155eef; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FastAPI LLM Gateway Simulator with Fallback Routing</h1>
+    <p>A practical Python demo of an LLM gateway: route requests across mock providers, trigger failover, enforce team budgets, and observe activity in a live control room.</p>
+    <p><a href="https://github.com/BRADWIN5070/llm-gateway-with-fallback-routing">View the source repository on GitHub</a></p>
+  </header>
+  <main>
+    <section>
+      <h2>What this project demonstrates</h2>
+      <ul>
+        <li>FastAPI endpoints for simulated chat requests and gateway controls.</li>
+        <li>Fallback routing across mock ProviderA, ProviderB, and ProviderC implementations.</li>
+        <li>Redis Lua token-bucket rate limiting, with an in-memory fallback when Redis is offline.</li>
+        <li>Per-team request budgets, a Streamlit dashboard, event history, and Prometheus metrics.</li>
+      </ul>
+      <p>The providers are simulated, so the demo needs no model API keys and makes no external LLM calls.</p>
+    </section>
+    <section>
+      <h2>Architecture</h2>
+      <pre>Team clients → FastAPI gateway → Mock ProviderA → Mock ProviderB → Mock ProviderC
+                       ├─ Redis rate limits and event log
+                       └─ In-memory fallback
+Streamlit control room ← gateway stats, events, and provider controls</pre>
+    </section>
+    <section>
+      <h2>Run the demo</h2>
+      <p>Clone the repository and start the gateway, dashboard, and Redis with Docker Compose:</p>
+      <pre>git clone https://github.com/BRADWIN5070/llm-gateway-with-fallback-routing.git
+cd llm-gateway-with-fallback-routing
+docker compose up --build</pre>
+      <p>Open the dashboard at <code>http://localhost:8501</code> and the interactive API documentation at <code>http://localhost:8000/docs</code>.</p>
+    </section>
+    <section>
+      <h2>Project resources</h2>
+      <ul>
+        <li><a href="https://github.com/BRADWIN5070/llm-gateway-with-fallback-routing/blob/main/README.md">Setup guide and project details</a></li>
+        <li><a href="https://github.com/BRADWIN5070/llm-gateway-with-fallback-routing/blob/main/main.py">FastAPI gateway source</a></li>
+        <li><a href="https://github.com/BRADWIN5070/llm-gateway-with-fallback-routing/blob/main/dashboard.py">Streamlit dashboard source</a></li>
+      </ul>
+      <p><strong>Note:</strong> This is an educational simulator, not a production gateway. Its sample keys, providers, and costs are for local demonstration only.</p>
+    </section>
+  </main>
+</body>
+</html>
